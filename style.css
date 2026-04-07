@@ -1,0 +1,236 @@
+:root {
+    --bg-light: #fafafa;
+    --text-dark: #2b2b2b;
+    --text-muted: #5e5e5e;
+    
+    --spill-pink: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+    --spill-blue: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+    --spill-green: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+    --spill-peach: linear-gradient(135deg, #fad0c4 0%, #ffcf1b 100%);
+    --spill-purple: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+
+    --font-heading: 'Cairo', sans-serif;
+    --font-body: 'Tajawal', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+    /* Soft noise background to look like a canvas */
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+.main-header {
+    text-align: center;
+    padding: 4rem 1rem 2rem;
+}
+
+.main-header h1 {
+    font-family: var(--font-heading);
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: #2b2b2b;
+    position: relative;
+    display: inline-block;
+}
+
+/* Liquid heading underline */
+.main-header h1::after {
+    content: '';
+    position: absolute;
+    bottom: 5px;
+    left: -10%;
+    width: 120%;
+    height: 15px;
+    background: var(--spill-peach);
+    z-index: -1;
+    border-radius: 50% 50% 50% 50% / 60% 40% 40% 60%;
+    animation: morph 4s ease-in-out infinite both alternate;
+}
+
+.main-header p {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    font-weight: 700;
+}
+
+/* Navigation - Floating Paint Drops */
+.liquid-nav {
+    display: flex;
+    justify-content: center;
+    padding: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(250, 250, 250, 0.8);
+    backdrop-filter: blur(10px);
+}
+
+.liquid-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.liquid-nav a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding: 0.5rem 1rem;
+    border-radius: 30px;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+/* Hover liquid effect */
+.liquid-nav a::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: var(--spill-blue);
+    z-index: -1;
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+    transform: scale(0);
+    transition: transform 0.3s ease;
+}
+
+.liquid-nav a:hover::before, .liquid-nav a.active::before {
+    transform: scale(1);
+}
+
+/* Main Menu Container */
+.menu-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+}
+
+.menu-section {
+    margin-bottom: 5rem;
+    scroll-margin-top: 100px;
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    font-weight: 900;
+    margin-bottom: 3rem;
+    text-align: center;
+    color: #333;
+}
+
+/* Liquid Spills Grid */
+.liquid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 3rem;
+    justify-items: center;
+    align-items: center;
+}
+
+/* Base Spilled Paint Shape */
+.liquid-spill {
+    position: relative;
+    width: 320px;
+    min-height: 200px;
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+    animation: morph 6s ease-in-out infinite both alternate;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: transform 0.4s ease;
+}
+
+.liquid-spill:hover {
+    transform: translateY(-10px) scale(1.02);
+}
+
+.liquid-spill.spill-pink { background: var(--spill-pink); animation-delay: 0s; }
+.liquid-spill.spill-blue { background: var(--spill-blue); animation-delay: -2s; }
+.liquid-spill.spill-green { background: var(--spill-green); animation-delay: -4s; }
+.liquid-spill.spill-peach { background: var(--spill-peach); animation-delay: -1s; }
+.liquid-spill.spill-purple { background: var(--spill-purple); animation-delay: -3s; }
+
+/* Morphing Animation for the spilled paint */
+@keyframes morph {
+  0% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+  33% { border-radius: 70% 30% 50% 50% / 30% 30% 70% 70%; }
+  66% { border-radius: 100% 60% 60% 100% / 100% 100% 60% 60%; }
+  100% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+}
+
+.item-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 0.5rem;
+}
+
+.item-name {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #222;
+}
+
+.item-price {
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: #111;
+    background: rgba(255,255,255,0.4);
+    padding: 0.2rem 0.8rem;
+    border-radius: 20px;
+}
+
+.item-desc {
+    font-size: 1rem;
+    color: #333;
+    font-weight: 700;
+    opacity: 0.8;
+}
+
+/* Staggered Animations */
+.fade-item {
+    opacity: 0;
+    transform: translateY(40px) scale(0.9);
+    transition: opacity 0.7s cubic-bezier(0.2, 1, 0.3, 1), transform 0.7s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+.fade-item.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+    .liquid-nav ul {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        justify-content: flex-start;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 10px;
+    }
+    
+    .liquid-nav a {
+        white-space: nowrap;
+    }
+    
+    .liquid-spill {
+        width: 100%;
+        max-width: 350px;
+    }
+}
